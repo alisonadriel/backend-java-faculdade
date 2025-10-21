@@ -1,0 +1,102 @@
+{
+  "info": {
+    "_postman_id": "api-tarefas-collection",
+    "name": "API Tarefas - Spring Boot",
+    "description": "Coleção para testes da API de Tarefas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Criar Tarefa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Implementar API REST - Trabalho Faculdade\",\n  \"dataEntrega\": \"2024-01-20\",\n  \"responsavel\": \"Alison Adriel\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tarefas",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tarefas"]
+        }
+      }
+    },
+    {
+      "name": "Listar Todas as Tarefas",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/tarefas",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tarefas"]
+        }
+      }
+    },
+    {
+      "name": "Buscar Tarefa por ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/tarefas/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tarefas", "1"]
+        }
+      }
+    },
+    {
+      "name": "Atualizar Tarefa",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Implementar API REST - ATUALIZADA\",\n  \"dataEntrega\": \"2024-01-25\",\n  \"responsavel\": \"Alison Adriel - RU: 4820113\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tarefas/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tarefas", "1"]
+        }
+      }
+    },
+    {
+      "name": "Deletar Tarefa",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/tarefas/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tarefas", "1"]
+        }
+      }
+    },
+    {
+      "name": "Buscar Tarefas por Responsável",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/tarefas/responsavel/Alison Adriel",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tarefas", "responsavel", "Alison Adriel"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
